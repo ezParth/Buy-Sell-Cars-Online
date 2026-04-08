@@ -21,10 +21,11 @@ interface CarResponse {
 //////////////////////////////////////////////////////
 // 🚗 Add Car
 //////////////////////////////////////////////////////
-export const addCar = async (CarName: string, Colour: string, type: string): Promise<CarResponse> => {
+export const addCar = async (CarName: string, Colour: string, type: string, token: string): Promise<CarResponse> => {
   try {
     const res = await axios.post(addCarAPI, { CarName, Colour, type }, {
       headers: {
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       withCredentials: true

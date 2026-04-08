@@ -13,6 +13,12 @@ const AddCars = () => {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const token = localStorage.getItem("token")
+    if(!token) {
+      alert("Please login before adding any cars")
+      navigate("/login")
+      return
+    }
     if (!carName || !colour || !type) {
       alert("Please fill all the values correctly");
       return; // ✅ FIX
@@ -20,7 +26,7 @@ const AddCars = () => {
 
     setLoading(true);
 
-    const res = await addCar(carName, colour, type);
+    const res = await addCar(carName, colour, type, token);
 
     setLoading(false);
 

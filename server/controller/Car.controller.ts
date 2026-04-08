@@ -140,7 +140,7 @@ export const GetACarDetails = async (req: any, res: any) => {
             })
         }
 
-        const car = await Car.findOne({ CarId: CarId })
+        const car = await Car.findOne({ CarId: CarId }).select("-_id -__v").populate({ path: "user", select: "username -_id"})
 
         if(!car) {
             console.log("Car not found!!!")
@@ -386,39 +386,3 @@ export const removeBookmarkedCar = async (req: any, res: any) => {
     }
 };
 
-export const addAvatar = async (req: any, res: any) => {
-    try {
-        const username = req.user.username
-        if(!username) {
-            return res.status(400).json({
-                success: false,
-                message: "User not found, please login"
-            })
-        }
-
-        if(!req.file) {
-            return res.status(400).json({
-                success: false,
-                message: "No file uploaded"
-            });
-        }
-
-        const filePath = `/media/userimage/${req.file.filename}`
-
-        const user = await User.findOneAndUpdate({ username }, { avatar: filePath }, { new: true })
-
-        return res.status(200).json({
-            success: true,
-            message: "Avatar uploaded successfully",
-            avatar: filePath,
-            user
-        });
-
-    } catch (error) {
-        console.log("Error in BACKEND")
-        return res.status(500).json({
-            success: false,
-            message: "Error in Backend"
-        })
-    }
-}

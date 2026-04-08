@@ -4,6 +4,7 @@ import carRouter from "./router/Car.router.ts"
 import mongoose from "mongoose"
 import cors from "cors"
 import path from "path"
+import { fileURLToPath } from "url"
 
 const app = express()
 const port = 3000
@@ -17,6 +18,8 @@ const corsOpts = {
 
 app.use(cors(corsOpts))
 app.use(express.json())
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 app.use("/media", express.static(path.join(__dirname, "media")))
 
 mongoose.connect('mongodb://127.0.0.1:27017/Car-App')

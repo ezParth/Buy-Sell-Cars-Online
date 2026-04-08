@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { deleteCar, getCars } from "../api/car.api";
+import { useNavigate } from "react-router-dom";
 
 interface ISingleCar {
   CarId: string;
@@ -15,6 +16,7 @@ const Cars: React.FC = () => {
   const [fetchedCars, setFetchedCars] = useState<ISingleCar[]>([]);
   const [numberOfCars, setNumberOfCars] = useState<number>(0);
   const [loading, setLoading] = useState<boolean>(true);
+  const navigate = useNavigate()
 
   const fetchCars = async () => {
     try {
@@ -56,6 +58,14 @@ const Cars: React.FC = () => {
     return <div className="text-center text-xl mt-10">Loading cars...</div>;
   }
 
+  const handleSingleCarFunction = async (carid: string) => {
+    try {
+        navigate(`/cars/${carid}`)
+    } catch (error) {
+        console.log("Error during handling single car - ", error)
+    }
+}
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100 p-8">
       
@@ -69,10 +79,11 @@ const Cars: React.FC = () => {
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {fetchedCars.map((singleCar) => (
-          <div
+          <button
             key={singleCar.CarId}
             className="relative bg-white rounded-2xl shadow-md p-6 border border-pink-100 
                        hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            onClick={() => handleSingleCarFunction(singleCar.CarId)}
           >
             
             {/* Top badge */}
@@ -118,7 +129,7 @@ const Cars: React.FC = () => {
                 Delete
               </button>
             </div>
-          </div>
+          </button>
         ))}
       </div>
   
