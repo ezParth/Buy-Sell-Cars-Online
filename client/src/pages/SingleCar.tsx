@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getSingleCar } from "../api/car.api";
+import { BASE_URL } from "../api/Backend_API";
 
 interface CarI {
   CarId: string;
@@ -8,7 +9,8 @@ interface CarI {
   Colour: string;
   NumberOfWeels: number;
   type: string;
-  Avatar: string[];
+  Avatar: string;
+  CarImages: string[];
   user: {
     username: string;
   };
@@ -18,6 +20,7 @@ const SingleCar = () => {
   const { CarId } = useParams();
   const [carDetails, setCarDetails] = useState<CarI | null>(null);
   const [loading, setLoading] = useState(true);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -55,9 +58,12 @@ const SingleCar = () => {
     );
   }
 
+  const mainImage = selectedImage || carDetails.Avatar;
+  console.log("MAIN IMAGE - ", mainImage)
+
   return (
     <div className="min-h-screen bg-[#f8fafc] flex justify-center items-center px-4">
-      <div className="bg-white w-[500px] rounded-3xl shadow-xl border border-gray-200 p-6">
+      <div className="bg-white w-[520px] rounded-3xl shadow-xl border border-gray-200 p-6">
         
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
@@ -69,17 +75,51 @@ const SingleCar = () => {
           </span>
         </div>
 
-        {/* Image */}
+        {/* 🔥 Image Section */}
         <div className="mb-6">
-          {carDetails.Avatar?.length > 0 ? (
-            <img
-              src={carDetails.Avatar[0]}
-              alt="car"
-              className="w-full h-[220px] object-cover rounded-xl border"
-            />
-          ) : (
-            <div className="w-full h-[220px] bg-gray-100 rounded-xl flex items-center justify-center text-gray-400">
-              No Image Available
+          
+          {/* Main Image */}
+          <div className="w-full h-[240px] rounded-xl overflow-hidden border mb-3">
+            {mainImage ? (
+              <img
+                src={`${BASE_URL}${mainImage}`}
+                alt="car"
+                className="w-full h-full object-cover transition duration-300"
+              />
+            ) : (
+              <div className="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400">
+                No Image Available
+              </div>
+            )}
+          </div>
+
+          {/* 🔥 Scrollable thumbnails */}
+          {(carDetails.CarImages?.length > 0 || carDetails.Avatar?.length > 0) && (
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              
+              {/* Avatar images
+              {carDetails.CarImages?.map((img, index) => (
+                <img
+                  key={`avatar-${index}`}
+                  src={`${BASE_URL}${img}`}
+                  onClick={() => setSelectedImage(img)}
+                  className={`w-20 h-20 object-cover rounded-lg border cursor-pointer transition 
+                    ${selectedImage === img ? "ring-2 ring-[#7C00FE]" : ""}
+                  `}
+                />
+              ))} */}
+
+              {/* CarImages */}
+              {carDetails.CarImages?.map((img, index) => (
+                <img
+                  key={`car-${index}`}
+                  src={`${BASE_URL}${img}`}
+                  onClick={() => setSelectedImage(img)}
+                  className={`w-20 h-20 object-cover rounded-lg border cursor-pointer transition 
+                    ${selectedImage === img ? "ring-2 ring-[#7C00FE]" : ""}
+                  `}
+                />
+              ))}
             </div>
           )}
         </div>

@@ -4,7 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import SingleCar from "./pages/SingleCar";
 import Login from "./pages/User";
-import { createBrowserRouter } from "react-router-dom"
+import { createBrowserRouter } from "react-router-dom";
 
 const router = createBrowserRouter([
   {
@@ -16,27 +16,32 @@ const router = createBrowserRouter([
         element: <Cars />,
       },
       {
-        path: "cars",
-        element: <Cars />,
-      },
-      {
-        path: "cars/:CarId",
-        element: <SingleCar />
-      },
-      {
-        path: "login",
-        element: <Login />,
-      },
-      {
-        path: "addCars",
-        element: <AddCars />
+        path: "secondHand",
+        children: [
+          {
+            path: "cars",
+            element: <Cars />,
+          },
+          {
+            path: "cars/:CarId",
+            element: <SingleCar />,
+          },
+          {
+            path: "login",
+            element: <Login />,
+          },
+          {
+            path: "addCars",
+            element: <AddCars />,
+          },
+        ],
       },
       {
         path: "profile",
-        element: <Profile />
-      }
-    ]
-  }
-])
+        element: <Profile />,
+      },
+    ],
+  },
+]);
 
-export default router
+export default router;

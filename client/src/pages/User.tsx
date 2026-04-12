@@ -25,7 +25,7 @@ const Login: React.FC = () => {
         const res = await login(inputUsername, password)
         if(res.success && res.username) {
             setUsername(res?.username)
-            navigate("/")
+            navigate("secondHand/cars")
         } else {
             alert(`Cannot login - ${res.message}`)
         }
@@ -35,7 +35,7 @@ const Login: React.FC = () => {
         const res = await signup(inputUsername, password)
         if(res.success && res.username) {
             setUsername(res?.username)
-            navigate("/")
+            navigate("secondHand/cars")
         } else {
             alert(`Cannot signup - ${res.message}`)
         }

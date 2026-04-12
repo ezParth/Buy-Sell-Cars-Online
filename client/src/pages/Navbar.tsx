@@ -64,10 +64,10 @@ const Navbar = () => {
         <Link to="/" className="hover:text-white transition duration-200">
           Home
         </Link>
-        <Link to="/cars" className="hover:text-white transition duration-200">
+        <Link to="secondHand/cars" className="hover:text-white transition duration-200">
           Cars
         </Link>
-        <Link to="/addCars" className="hover:text-white transition duration-200">
+        <Link to="secondHand/addCars" className="hover:text-white transition duration-200">
           Add Car
         </Link>
         <Link to="/profile" className="hover:text-white transition duration-200">

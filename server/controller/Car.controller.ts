@@ -11,6 +11,31 @@ export const GetAllCars = async (req: any, res: any) => {
     }
 }
 
+export const newAddCar = async (req: any, res: any) => {
+    try {
+        console.log("Hitting new add car")
+        const { CarName, Colour, type } = req.body;
+        const { username } = req.user
+        console.log("Username - ", username)
+        console.log("Car details - ",CarName, Colour, type);
+        console.log("**********************Files********************\n",req.files)
+
+
+
+        return res.status(200).json({
+            message: "Car uploaded succesfully",
+            success: true,
+            car: null,
+        })
+    } catch (error) {
+        console.log("Error during addding car -> ", error)
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+}
+
 export const AddCar = async (req: any, res: any) => {
     try {
         const { CarName, Colour, type } = req.body;
@@ -39,12 +64,26 @@ export const AddCar = async (req: any, res: any) => {
         const min = 100;
         const rand = Math.floor(Math.random() * (max - min + 1)) + min;
 
+        const files = req?.files
+        const fileArray: any[] = []
+        files.forEach((file: any) => {
+            fileArray.push("/media/carimage/" + file.filename)
+        });
+
+            let filePath = fileArray.length > 0 ? `${fileArray[0]}` : null
+            // fileArray.shift()
+            console.log(filePath)
+            console.log(fileArray)
+
         const car = await Car.create({
             CarId: `${type}-${CarName}-${rand}`,
             CarName,
             Colour,
             type,
-            user: user._id
+            user: user._id,
+            // Avatar: filePath || null,
+            ...(filePath && {Avatar: filePath}),
+            ...(fileArray.length > 0 && {CarImages: fileArray})
           });
 
         if(car && user) {

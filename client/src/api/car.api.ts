@@ -21,12 +21,13 @@ interface CarResponse {
 //////////////////////////////////////////////////////
 // 🚗 Add Car
 //////////////////////////////////////////////////////
-export const addCar = async (CarName: string, Colour: string, type: string, token: string): Promise<CarResponse> => {
+// export const addCar = async (CarName: string, Colour: string, type: string, token: string): Promise<CarResponse> => {
+export const addCar = async (formData: FormData, token: string): Promise<CarResponse> => {
   try {
-    const res = await axios.post(addCarAPI, { CarName, Colour, type }, {
+    const res = await axios.post(addCarAPI, formData , {
       headers: {
         Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
       },
       withCredentials: true
     });
@@ -130,10 +131,11 @@ export const getSingleCar = async (CarId: string): Promise<CarResponse> => {
 //////////////////////////////////////////////////////
 // ❌ Delete Car
 //////////////////////////////////////////////////////
-export const deleteCar = async (CarId: string): Promise<CarResponse> => {
+export const deleteCar = async (CarId: string, token: string): Promise<CarResponse> => {
   try {
     const res = await axios.post(deleteCarAPI, { CarId }, {
       headers: {
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       withCredentials: true

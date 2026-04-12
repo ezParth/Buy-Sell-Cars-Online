@@ -6,7 +6,8 @@ const carSchema =  new mongoose.Schema({
     Colour: { type: String, required: true },
     type: { type: String, enum: ["Sedan", "SUV", "Truck"], required: true },
     NumberOfWeels: { type: Number, default: 4, required: false },
-    Avatar: [{ type: String, required: false }],
+    Avatar: { type: String, required: false },
+    CarImages: [{ type: String, required: false }],
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 })
 

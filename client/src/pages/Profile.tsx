@@ -19,7 +19,7 @@ const Profile = () => {
     const [avatar, setAvatar] = useState("")
     const [contact, setContact] = useState("Contact Not Available")
     const [carsAddedByUser, setCarsAddedByUser] = useState<Car[]>([])
-    const [numberOfCarsAddedByUser, setNumberOfCarsAddedByUser] = useState("")
+    const [numberOfCarsAddedByUser, setNumberOfCarsAddedByUser] = useState(0)
     const [loading, setLoading] = useState(false)
 
     const setAvatarFunction = (av: string) => {
@@ -77,7 +77,7 @@ const Profile = () => {
 
     const handleSingleCarFunction = async (carid: string) => {
         try {
-            navigate(`/cars/${carid}`)
+            navigate(`secondHand/cars/${carid}`)
         } catch (error) {
             console.log("Error during handling single car - ", error)
         }
@@ -114,9 +114,14 @@ const Profile = () => {
 
     const deleteCarFunction = async (carId: string) => { 
       try {
-        const res = await deleteCar(carId)
+        const token = localStorage.getItem("token")
+        const res = await deleteCar(carId, token as string)
         if(res?.success) {
-          alert("Car deleted successfully")
+          // alert("Car deleted successfully")
+          setCarsAddedByUser(prev => prev.filter(car => car.CarId != carId))
+          setNumberOfCarsAddedByUser((prev) => {
+            return prev - 1;
+          });
         } else {
           alert("Unable to delete car")
         }
